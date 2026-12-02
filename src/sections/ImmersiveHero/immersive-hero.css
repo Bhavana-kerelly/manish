@@ -1,0 +1,637 @@
+/* ImmersivePhotographyHero — Scoped Styles
+ * Warm champagne-ivory editorial hero section with three floating 3D world panels
+ * and elliptical SVG orbital lines. All selectors scoped under .immersive-hero-section.
+ */
+
+.immersive-hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  background: linear-gradient(
+    180deg,
+    #1b1410 0%,
+    #4c3b2f 22%,
+    #b7a390 54%,
+    #e5d9cc 84%,
+    #ede3d8 100%
+  );
+  color: #f6efe6;
+  overflow: hidden;
+  padding-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+/* ==========================================================================
+   Layer 1: Background & Centre-Right Fashion Editorial Portrait
+   ========================================================================== */
+
+.immersive-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 72% 38%,
+    rgba(232, 206, 178, 0.24) 0%,
+    rgba(68, 52, 41, 0.34) 50%,
+    rgba(22, 16, 13, 0.86) 100%
+  );
+}
+
+.immersive-hero-portrait-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 58svh;
+  min-height: 410px;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.immersive-hero-portrait-parallax {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.immersive-hero-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 18%;
+  filter: saturate(0.95) contrast(1.03) sepia(0.08);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Soft champagne & espresso integration mask so portrait melts into the canvas */
+.immersive-hero-portrait-blend {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(27, 20, 16, 0.92) 0%,
+      rgba(36, 27, 22, 0.62) 22%,
+      rgba(68, 53, 42, 0.14) 46%,
+      transparent 68%
+    ),
+    linear-gradient(
+      0deg,
+      #dfd2c3 0%,
+      rgba(218, 202, 185, 0.72) 18%,
+      rgba(128, 107, 89, 0.18) 38%,
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 12, 10, 0.52) 0%,
+      transparent 22%
+    );
+}
+
+@media (min-width: 48rem) {
+  .immersive-hero-section {
+    min-height: max(760px, 98svh);
+    padding-bottom: 0;
+  }
+
+  .immersive-hero-portrait-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 72%;
+    height: 82%;
+    min-height: 0;
+  }
+
+  .immersive-hero-portrait-img {
+    object-position: 54% 16%;
+  }
+
+  .immersive-hero-portrait-blend {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(38, 29, 23, 0.98) 0%,
+        rgba(46, 36, 29, 0.72) 16%,
+        rgba(78, 61, 49, 0.2) 34%,
+        transparent 56%
+      ),
+      linear-gradient(
+        0deg,
+        #dbcdbe 0%,
+        rgba(205, 189, 172, 0.78) 14%,
+        rgba(120, 100, 84, 0.18) 34%,
+        transparent 54%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(18, 13, 10, 0.45) 0%,
+        transparent 20%
+      );
+  }
+}
+
+@media (min-width: 64rem) {
+  .immersive-hero-portrait-layer {
+    width: 68%;
+    height: 85%;
+  }
+}
+
+/* ==========================================================================
+   Layer 2: Left-Side Typography & Scroll Indicator
+   ========================================================================== */
+
+.immersive-hero-copy {
+  position: relative;
+  z-index: 7;
+  padding: 0 var(--space-gutter);
+  margin-top: -8.5rem;
+  max-width: 30rem;
+}
+
+.immersive-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 239, 230, 0.78);
+  will-change: transform, opacity;
+}
+
+.immersive-hero-eyebrow-dot {
+  width: 6px;
+  height: 1px;
+  background-color: rgba(246, 239, 230, 0.65);
+}
+
+.immersive-hero-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 9.5vw, 3.35rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #f7f1e8;
+  text-shadow: 0 2px 24px rgba(18, 13, 10, 0.35);
+}
+
+.immersive-hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.immersive-hero-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.immersive-hero-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.immersive-hero-rule {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  margin-top: 1.15rem;
+  margin-bottom: 0.75rem;
+  background-color: rgba(246, 239, 230, 0.36);
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.immersive-hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.59375rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(246, 239, 230, 0.78);
+  will-change: transform, opacity;
+}
+
+.immersive-hero-pin {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  opacity: 0.82;
+}
+
+.immersive-hero-scroll-cue {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .immersive-hero-copy {
+    position: absolute;
+    left: 4%;
+    top: 18%;
+    margin-top: 0;
+    padding: 0;
+    max-width: 28rem;
+  }
+
+  .immersive-hero-heading {
+    font-size: clamp(2.85rem, 3.9vw, 3.625rem);
+  }
+
+  .immersive-hero-scroll-cue {
+    position: absolute;
+    left: 4%;
+    bottom: clamp(16.5rem, 34vh, 21.5rem);
+    z-index: 7;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: rgba(246, 239, 230, 0.72);
+    transition: color 0.3s ease;
+    will-change: transform, opacity;
+  }
+
+  .immersive-hero-scroll-cue:hover {
+    color: #fffaf2;
+  }
+
+  .immersive-hero-scroll-arrow {
+    font-size: 0.75rem;
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  .immersive-hero-scroll-text {
+    font-family: var(--font-sans);
+    font-size: 0.53125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .immersive-hero-scroll-stem {
+    display: block;
+    width: 1px;
+    height: 1.6rem;
+    margin-left: 3px;
+    background: linear-gradient(
+      to bottom,
+      rgba(246, 239, 230, 0.55),
+      rgba(246, 239, 230, 0.14)
+    );
+  }
+
+  .immersive-hero-scroll-node {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    border: 1px solid rgba(246, 239, 230, 0.65);
+  }
+}
+
+/* ==========================================================================
+   Layer 2B: SVG Elliptical Orbital Graphics
+   ========================================================================== */
+
+.immersive-orbit-layer {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 3rem;
+  height: 15rem;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.immersive-orbit-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 48rem) {
+  .immersive-orbit-layer {
+    left: -1%;
+    right: -1%;
+    bottom: clamp(1rem, 3.5vh, 2.75rem);
+    height: clamp(15rem, 34vh, 23rem);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Layer 3: Central Label & Three Floating 3D Creative-World Panels
+   ========================================================================== */
+
+.immersive-worlds-layer {
+  position: relative;
+  z-index: 8;
+  margin-top: clamp(2.5rem, 6vh, 3.75rem);
+  width: 100%;
+}
+
+.immersive-worlds-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-inline: var(--space-gutter);
+  margin-bottom: clamp(1.35rem, 3vh, 2.1rem);
+  will-change: transform, opacity;
+}
+
+.immersive-worlds-rule {
+  flex: 1 1 auto;
+  max-width: clamp(3.5rem, 11vw, 9.5rem);
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(246, 239, 230, 0.45),
+    transparent
+  );
+}
+
+.immersive-worlds-title {
+  font-family: var(--font-sans);
+  font-size: 0.59375rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(248, 242, 234, 0.9);
+  text-shadow: 0 1px 14px rgba(32, 24, 18, 0.45);
+  white-space: nowrap;
+}
+
+/* Mobile horizontal scrollable gallery */
+.immersive-panels-row {
+  display: flex;
+  align-items: stretch;
+  gap: 1.15rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.75rem var(--space-gutter) 1.5rem;
+  scrollbar-width: none;
+}
+
+.immersive-panels-row::-webkit-scrollbar {
+  display: none;
+}
+
+.immersive-panel-slot {
+  flex: 0 0 74vw;
+  max-width: 270px;
+  scroll-snap-align: center;
+}
+
+.immersive-panel {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  color: #261c15;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform, opacity;
+}
+
+.immersive-panel-float {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.immersive-panel-print {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.25;
+  overflow: hidden;
+  border: 1px solid rgba(255, 249, 240, 0.42);
+  background-color: #241b15;
+  box-shadow:
+    0 22px 48px -12px rgba(24, 16, 11, 0.42),
+    0 8px 20px -6px rgba(24, 16, 11, 0.25);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.immersive-panel-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.immersive-panel-matte {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(150deg, #e5d8c8 0%, #c8b5a0 60%, #b39d87 100%);
+}
+
+.immersive-panel-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  will-change: transform, opacity;
+}
+
+.immersive-panel-brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #241b14;
+}
+
+.immersive-panel-tm {
+  font-size: 0.55em;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.immersive-panel-desc {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #5b4c40;
+}
+
+.immersive-panel-desc-line {
+  display: block;
+}
+
+.immersive-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #241b14;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Tablet & Desktop 3D Panel Composition Inside Orbit
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .immersive-worlds-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(2rem, 4.5vh, 3.75rem);
+    margin-top: 0;
+  }
+
+  .immersive-panels-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    overflow: visible;
+    padding: 0 clamp(1.5rem, 3.5vw, 4rem);
+    perspective: 1400px;
+  }
+
+  .immersive-panel-slot {
+    flex: 0 1 auto;
+    max-width: none;
+  }
+
+  .immersive-panel--left .immersive-panel-float {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: clamp(0.85rem, 1.4vw, 1.35rem);
+  }
+
+  .immersive-panel--left .immersive-panel-caption {
+    text-align: left;
+    min-width: 6.75rem;
+  }
+
+  .immersive-panel--left .immersive-panel-print {
+    width: clamp(175px, 16vw, 245px);
+    height: clamp(146px, 13.5vw, 202px);
+    transform: rotateY(9deg) rotateZ(-2.5deg) translateZ(14px);
+  }
+
+  /* Center prominent panel */
+  .immersive-panel--center .immersive-panel-float {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .immersive-panel--center .immersive-panel-print {
+    width: clamp(205px, 18.5vw, 276px);
+    height: clamp(152px, 13.5vw, 202px);
+    transform: rotateX(3deg) translateZ(28px);
+    box-shadow:
+      0 28px 60px -12px rgba(24, 16, 11, 0.45),
+      0 12px 26px -6px rgba(24, 16, 11, 0.25);
+  }
+
+  .immersive-panel--center .immersive-panel-caption {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    padding: 0.8rem 1rem 0.7rem;
+    background: linear-gradient(
+      180deg,
+      rgba(232, 221, 209, 0.78) 0%,
+      rgba(237, 227, 216, 0.48) 100%
+    );
+    border-inline: 1px solid rgba(255, 249, 240, 0.28);
+    border-bottom: 1px solid rgba(255, 249, 240, 0.28);
+  }
+
+  .immersive-panel--right .immersive-panel-float {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(0.85rem, 1.4vw, 1.35rem);
+  }
+
+  .immersive-panel--right .immersive-panel-caption {
+    text-align: left;
+    min-width: 6.75rem;
+  }
+
+  .immersive-panel--right .immersive-panel-print {
+    width: clamp(175px, 16vw, 245px);
+    height: clamp(146px, 13.5vw, 202px);
+    transform: rotateY(-9deg) rotateZ(2.5deg) translateZ(14px);
+  }
+
+  /* Refined desktop hover interactions */
+  .immersive-panel--left:hover .immersive-panel-print {
+    transform: rotateY(4deg) rotateZ(-1deg) translateZ(34px);
+  }
+
+  .immersive-panel--center:hover .immersive-panel-print {
+    transform: rotateX(1deg) translateZ(46px);
+  }
+
+  .immersive-panel--right:hover .immersive-panel-print {
+    transform: rotateY(-4deg) rotateZ(1deg) translateZ(34px);
+  }
+
+  .immersive-panel:hover .immersive-panel-print {
+    box-shadow:
+      0 34px 72px -12px rgba(20, 13, 9, 0.52),
+      0 14px 32px -6px rgba(20, 13, 9, 0.32);
+  }
+
+  .immersive-panel:hover .immersive-panel-img {
+    transform: scale(1.05);
+  }
+
+  .immersive-panel:hover .immersive-panel-cta {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-panel-print,
+  .immersive-panel-img,
+  .immersive-panel-cta {
+    transition: none;
+  }
+}

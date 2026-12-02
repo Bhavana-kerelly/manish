@@ -1,0 +1,551 @@
+/* FinalCTA & SiteFooter — Scoped Luxury Closing Sections
+ * Deep espresso #241C17 CTA transitioning seamlessly into #30241D footer.
+ */
+
+/* ==========================================================================
+   FINAL CINEMATIC CTA (#241C17)
+   ========================================================================== */
+
+.final-cta-section {
+  position: relative;
+  width: 100%;
+  background-color: #241c17;
+  color: #f1e6d9;
+  overflow: hidden;
+}
+
+.final-cta-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Area 1: Behind-the-Scenes Photograph */
+.final-cta-media {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  overflow: hidden;
+  background-color: #1a130f;
+  will-change: clip-path, opacity;
+}
+
+.final-cta-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  filter: grayscale(1) sepia(0.24) contrast(1.06) brightness(0.92);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.final-cta-placeholder {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 42% 45%,
+    #362922 0%,
+    #251c17 55%,
+    #19120f 100%
+  );
+}
+
+.final-cta-media-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    #241c17 0%,
+    rgba(36, 28, 23, 0.55) 20%,
+    transparent 52%
+  );
+}
+
+/* Area 2: About Manish */
+.final-cta-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem var(--space-gutter) 2.25rem;
+  border-bottom: 1px solid rgba(220, 198, 174, 0.16);
+}
+
+.final-cta-eyebrow {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.59375rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #bbaa97;
+  will-change: transform, opacity;
+}
+
+.final-cta-about-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #f1e6d9;
+}
+
+.final-cta-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.final-cta-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.final-cta-about-heading em,
+.final-cta-contact-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.final-cta-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #f1e6d9;
+  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.final-cta-learn-more:hover {
+  opacity: 0.72;
+}
+
+.final-cta-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.final-cta-learn-more:hover .final-cta-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
+/* Vertical divider (tablet & desktop only) */
+.final-cta-divider {
+  display: none;
+}
+
+/* Area 3: Contact Invitation */
+.final-cta-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.25rem var(--space-gutter) 3rem;
+}
+
+.final-cta-contact-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f1e6d9;
+}
+
+.final-cta-supporting {
+  margin-top: 0.9rem;
+  max-width: 22rem;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #bbaa97;
+  will-change: transform, opacity;
+}
+
+.final-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 150px;
+  height: 40px;
+  margin-top: 1.4rem;
+  padding-inline: 1.35rem;
+  border: 1px solid rgba(198, 173, 144, 0.65);
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #f1e6d9;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.final-cta-button:hover {
+  background-color: #f1e6d9;
+  border-color: #f1e6d9;
+  color: #241c17;
+}
+
+.final-cta-button-arrow {
+  display: inline-block;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.final-cta-button:hover .final-cta-button-arrow {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* Tablet & Desktop Horizontal Composition */
+@media (min-width: 48rem) {
+  .final-cta-section {
+    height: clamp(340px, 38vh, 390px);
+  }
+
+  .final-cta-layout {
+    height: 100%;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .final-cta-media {
+    width: 30%;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .final-cta-media-mask {
+    background: linear-gradient(
+      90deg,
+      transparent 52%,
+      rgba(36, 28, 23, 0.78) 84%,
+      #241c17 100%
+    );
+  }
+
+  .final-cta-about {
+    width: 34%;
+    padding: 2rem clamp(1.5rem, 3vw, 3rem);
+    border-bottom: 0;
+  }
+
+  .final-cta-about-heading {
+    font-size: clamp(1.65rem, 2.3vw, 2.125rem);
+  }
+
+  .final-cta-divider {
+    display: block;
+    align-self: center;
+    width: 1px;
+    height: 110px;
+    flex-shrink: 0;
+    background-color: rgba(220, 198, 174, 0.25);
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  .final-cta-contact {
+    width: 36%;
+    padding: 2rem clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .final-cta-contact-heading {
+    font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .final-cta-media {
+    width: 34%;
+  }
+
+  .final-cta-about {
+    width: 30%;
+  }
+
+  .final-cta-contact {
+    width: 36%;
+  }
+}
+
+/* ==========================================================================
+   LUXURY SITE FOOTER (#30241D)
+   ========================================================================== */
+
+.site-footer-section {
+  position: relative;
+  width: 100%;
+  background-color: #30241d;
+  color: #f1e6d9;
+  border-top: 1px solid rgba(220, 198, 174, 0.16);
+}
+
+.site-footer-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 2rem var(--space-gutter) 1.5rem;
+}
+
+/* Top Row */
+.site-footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(220, 198, 174, 0.25);
+}
+
+.site-footer-logo {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: #f1e6d9;
+  transition: opacity 0.3s ease;
+}
+
+.site-footer-logo:hover {
+  opacity: 0.72;
+}
+
+.site-footer-tm {
+  font-size: 0.52em;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.site-footer-location {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #bbaa97;
+}
+
+/* Middle Row: Three Brand Identities */
+.site-footer-brands {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid rgba(220, 198, 174, 0.25);
+}
+
+.site-footer-brand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-footer-brand-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #f1e6d9;
+  transition: opacity 0.3s ease;
+}
+
+.site-footer-brand-card:hover .site-footer-brand-name {
+  opacity: 0.75;
+}
+
+.site-footer-brand-desc {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #bbaa97;
+}
+
+.site-footer-ig {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding-bottom: 2px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #c6ad90;
+  transition: color 0.3s ease;
+}
+
+.site-footer-ig::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: #f1e6d9;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-footer-brand-card:hover .site-footer-ig {
+  color: #f1e6d9;
+}
+
+.site-footer-brand-card:hover .site-footer-ig::after {
+  transform: scaleX(1);
+}
+
+.site-footer-ig-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-footer-brand-card:hover .site-footer-ig-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
+/* Bottom Row */
+.site-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-top: 1rem;
+}
+
+.site-footer-copy {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #bbaa97;
+}
+
+.site-footer-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+}
+
+.site-footer-page-link {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #c6ad90;
+  transition: color 0.3s ease;
+}
+
+.site-footer-page-link:hover {
+  color: #f1e6d9;
+}
+
+.site-footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.site-footer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbaa97;
+  transition: color 0.3s ease;
+}
+
+.site-footer-icon-link:hover {
+  color: #f1e6d9;
+}
+
+.site-footer-icon {
+  width: 13px;
+  height: 13px;
+}
+
+@media (min-width: 36rem) and (max-width: 47.99rem) {
+  .site-footer-brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .site-footer-section {
+    min-height: 165px;
+  }
+
+  .site-footer-inner {
+    padding: 1.35rem var(--space-gutter) 1.15rem;
+  }
+
+  .site-footer-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+  }
+
+  .site-footer-brands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 3.5rem);
+    padding-block: 1rem;
+  }
+
+  .site-footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-cta-button,
+  .final-cta-button-arrow,
+  .final-cta-learn-more,
+  .final-cta-arrow,
+  .site-footer-logo,
+  .site-footer-brand-name,
+  .site-footer-ig,
+  .site-footer-ig::after,
+  .site-footer-ig-arrow,
+  .site-footer-icon-link {
+    transition: none;
+  }
+}

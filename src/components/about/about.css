@@ -1,0 +1,894 @@
+/* About Manish Page — Scoped Luxury Editorial Styles
+ * Palette:
+ *   Primary ivory:     #F2E8DC
+ *   Secondary beige:   #E8D9C8
+ *   Dark espresso:     #29211C
+ *   Primary ink:       #30251E
+ *   Secondary ink:     #766557
+ *   Champagne accent:  #B69B7E
+ */
+
+.about-page {
+  width: 100%;
+  background-color: #29211c;
+  color: #30251e;
+  overflow-x: clip;
+}
+
+.about-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+/* Shared editorial micro-typography */
+.about-eyebrow {
+  margin-bottom: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.about-eyebrow--light {
+  color: rgba(242, 232, 220, 0.78);
+}
+
+.about-eyebrow--dark {
+  color: #766557;
+}
+
+.about-eyebrow--champagne {
+  color: #b69b7e;
+}
+
+.about-section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7.5vw, 4.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: #30251e;
+}
+
+.about-section-heading--ivory {
+  color: #f2e8dc;
+}
+
+.about-section-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.about-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.about-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #30251e;
+  transition: opacity 0.3s ease;
+}
+
+.about-text-link--ivory {
+  color: #f2e8dc;
+}
+
+.about-text-link:hover {
+  opacity: 0.72;
+}
+
+.about-link-arrow {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-text-link:hover .about-link-arrow {
+  transform: translate3d(3px, -3px, 0);
+}
+
+/* Replaceable editorial image wrapper */
+.about-img-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.about-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.about-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.about-img-placeholder--dark {
+  background: radial-gradient(ellipse at 50% 40%, #3a2e26 0%, #241c17 75%);
+  border: 1px dashed rgba(182, 155, 126, 0.3);
+  color: rgba(242, 232, 220, 0.52);
+}
+
+.about-img-placeholder--light {
+  background: radial-gradient(ellipse at 50% 40%, #ebe0d2 0%, #dccbb7 85%);
+  border: 1px dashed rgba(118, 101, 87, 0.32);
+  color: rgba(48, 37, 30, 0.56);
+}
+
+.about-img-placeholder-path {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   01. CINEMATIC ABOUT HERO
+   ========================================================================== */
+
+.about-hero {
+  position: relative;
+  width: 100%;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8rem var(--space-gutter) 5.5rem;
+  background-color: #29211c;
+  color: #f2e8dc;
+  overflow: hidden;
+}
+
+.about-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  will-change: clip-path, opacity;
+}
+
+.about-hero-media-parallax {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.about-hero-img-shell {
+  width: 100%;
+  height: 100%;
+}
+
+.about-hero-img {
+  filter: contrast(1.05) saturate(0.92) sepia(0.08);
+}
+
+.about-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(26, 20, 16, 0.9) 0%,
+      rgba(26, 20, 16, 0.45) 45%,
+      rgba(26, 20, 16, 0.38) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(26, 20, 16, 0.65) 0%,
+      transparent 65%
+    );
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 68rem;
+}
+
+.about-hero-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 11vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: #f2e8dc;
+}
+
+.about-hero-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-hero-supporting {
+  margin-top: 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 232, 220, 0.75);
+}
+
+.about-hero-scroll {
+  position: relative;
+  z-index: 5;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(242, 232, 220, 0.72);
+}
+
+.about-hero-scroll-stem {
+  width: 1px;
+  height: 2.25rem;
+  background-color: rgba(242, 232, 220, 0.55);
+}
+
+.about-hero-scroll-text {
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .about-hero {
+    min-height: 98svh;
+    justify-content: center;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
+  }
+
+  .about-hero-heading {
+    font-size: clamp(4.25rem, 6.4vw, 6.25rem);
+  }
+
+  .about-hero-scroll {
+    position: absolute;
+    left: var(--space-gutter);
+    bottom: 2.5rem;
+    margin-top: 0;
+  }
+}
+
+/* ==========================================================================
+   02. THE PHOTOGRAPHY PHILOSOPHY (#F2E8DC)
+   ========================================================================== */
+
+.about-philosophy {
+  background-color: #f2e8dc;
+  color: #30251e;
+  padding-block: clamp(5.5rem, 12vh, 9.5rem);
+}
+
+.about-philosophy-quote {
+  margin: 0;
+  max-width: 64rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 7.5vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #30251e;
+}
+
+.about-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.about-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.about-philosophy-quote em {
+  font-style: italic;
+  color: #766557;
+}
+
+.about-quote-break {
+  display: none;
+}
+
+.about-philosophy-footer {
+  margin-top: clamp(3rem, 7vh, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.about-philosophy-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(48, 37, 30, 0.16);
+  transform-origin: left center;
+}
+
+.about-philosophy-body {
+  max-width: 28rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #766557;
+}
+
+@media (min-width: 48rem) {
+  .about-quote-break {
+    display: inline;
+  }
+
+  .about-philosophy-footer {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4rem;
+  }
+
+  .about-philosophy-rule {
+    max-width: 22rem;
+    margin-top: 0.7rem;
+  }
+
+  .about-philosophy-body {
+    margin-left: auto;
+    max-width: 27rem;
+  }
+}
+
+/* ==========================================================================
+   03. THE PERSON BEHIND THE LENS (#F2E8DC)
+   ========================================================================== */
+
+.about-intro {
+  background-color: #f2e8dc;
+  color: #30251e;
+  padding-bottom: clamp(5.5rem, 12vh, 9.5rem);
+}
+
+.about-intro-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vh, 4rem);
+}
+
+.about-intro-media {
+  width: 100%;
+  will-change: clip-path, opacity;
+}
+
+.about-intro-img-shell {
+  box-shadow: 0 28px 64px -20px rgba(48, 37, 30, 0.25);
+}
+
+.about-intro-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-intro-bio {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.78;
+  color: #56473b;
+}
+
+.about-intro-signature {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(48, 37, 30, 0.14);
+}
+
+.about-signature-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #30251e;
+}
+
+.about-signature-role {
+  margin-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #766557;
+}
+
+@media (min-width: 48rem) {
+  .about-intro-grid {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5%;
+  }
+
+  .about-intro-media {
+    width: 48%;
+  }
+
+  .about-intro-copy {
+    width: 42%;
+  }
+}
+
+/* ==========================================================================
+   04. A CREATIVE JOURNEY (#29211C)
+   ========================================================================== */
+
+.about-journey {
+  background-color: #29211c;
+  color: #f2e8dc;
+  padding-block: clamp(5.5rem, 12vh, 9.5rem);
+  overflow: hidden;
+}
+
+.about-journey-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: clamp(3rem, 7vh, 5.5rem);
+}
+
+.about-journey-supporting {
+  max-width: 24rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: rgba(242, 232, 220, 0.7);
+}
+
+.about-journey-stage {
+  position: relative;
+}
+
+.about-journey-svg {
+  display: none;
+}
+
+.about-journey-row {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+}
+
+.about-journey-row::-webkit-scrollbar {
+  display: none;
+}
+
+.about-journey-item {
+  flex: 0 0 76vw;
+  max-width: 340px;
+  scroll-snap-align: center;
+  margin: 0;
+}
+
+.about-journey-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b69b7e;
+}
+
+@media (min-width: 48rem) {
+  .about-journey-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .about-journey-svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .about-journey-row {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 0.95fr;
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 4rem);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .about-journey-item {
+    flex: none;
+    max-width: none;
+    width: 100%;
+  }
+
+  .about-journey-item--journey-02 {
+    margin-top: -2.5rem;
+  }
+
+  .about-journey-item--journey-03 {
+    margin-top: 3rem;
+  }
+}
+
+/* ==========================================================================
+   05. BEYOND PHOTOGRAPHY — TWO CREATIVE VENTURES (#E8D9C8)
+   ========================================================================== */
+
+.about-ventures {
+  background-color: #e8d9c8;
+  color: #30251e;
+  padding-block: clamp(5.5rem, 12vh, 9.5rem);
+}
+
+.about-ventures-header {
+  max-width: 44rem;
+  margin-bottom: clamp(3.5rem, 8vh, 6rem);
+}
+
+.about-ventures-supporting {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: #766557;
+}
+
+.about-venture {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.about-venture + .about-venture {
+  margin-top: clamp(3rem, 6vh, 4.5rem);
+}
+
+/* Lil Moments: warm ivory softness */
+.about-venture--lil {
+  background-color: #f2e8dc;
+  color: #30251e;
+}
+
+/* Artsy Studio: dramatic dark charcoal & stone */
+.about-venture--artsy {
+  background-color: #1f1916;
+  color: #f2e8dc;
+}
+
+.about-venture-tagline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 6.5vw, 3.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #30251e;
+}
+
+.about-venture-tagline--ivory {
+  color: #f2e8dc;
+}
+
+.about-venture-tagline em {
+  font-style: italic;
+}
+
+.about-venture-desc {
+  margin-top: 1.35rem;
+  max-width: 24rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: #766557;
+}
+
+.about-venture-desc--ivory {
+  color: rgba(242, 232, 220, 0.72);
+}
+
+.about-venture-media-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: end;
+}
+
+.about-venture-frame--secondary {
+  transform: translateY(-1.25rem);
+}
+
+@media (min-width: 48rem) {
+  .about-venture {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .about-venture--artsy {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .about-venture-frame--secondary {
+    transform: translateY(-2.5rem);
+  }
+}
+
+/* ==========================================================================
+   06. BEHIND THE SCENES COLLAGE (#F2E8DC)
+   ========================================================================== */
+
+.about-bts {
+  background-color: #f2e8dc;
+  color: #30251e;
+  padding-block: clamp(5.5rem, 12vh, 9.5rem);
+  overflow: hidden;
+}
+
+.about-bts-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 7vh, 4.5rem);
+}
+
+.about-bts-statement {
+  max-width: 24rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: #766557;
+}
+
+.about-bts-collage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-bts-orbit {
+  display: none;
+}
+
+.about-bts-item {
+  position: relative;
+  border: 1px solid rgba(48, 37, 30, 0.1);
+  box-shadow: 0 22px 48px -16px rgba(48, 37, 30, 0.22);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 48rem) {
+  .about-bts-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .about-bts-collage {
+    display: block;
+    height: clamp(520px, 56vw, 720px);
+  }
+
+  .about-bts-orbit {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .about-bts-item {
+    position: absolute;
+  }
+
+  /* Dominant landscape */
+  .about-bts-item--bts-01 {
+    left: 4%;
+    top: 4%;
+    width: 44%;
+    z-index: 3;
+    transform: rotate(-1.2deg);
+  }
+
+  /* Two overlapping portraits */
+  .about-bts-item--bts-02 {
+    left: 42%;
+    top: 22%;
+    width: 24%;
+    z-index: 5;
+    transform: rotate(1.6deg);
+  }
+
+  .about-bts-item--bts-03 {
+    right: 6%;
+    top: 6%;
+    width: 25%;
+    z-index: 4;
+    transform: rotate(-1.8deg);
+  }
+
+  /* Small detail */
+  .about-bts-item--bts-04 {
+    left: 14%;
+    bottom: 6%;
+    width: 19%;
+    z-index: 4;
+    transform: rotate(2deg);
+  }
+
+  /* Supporting wide */
+  .about-bts-item--bts-05 {
+    right: 8%;
+    bottom: 4%;
+    width: 32%;
+    z-index: 3;
+    transform: rotate(-0.9deg);
+  }
+}
+
+/* ==========================================================================
+   07. SELECTED WORKS (#29211C)
+   ========================================================================== */
+
+.about-works {
+  background-color: #29211c;
+  color: #f2e8dc;
+  padding-block: clamp(5.5rem, 12vh, 9.5rem);
+}
+
+.about-works-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 7vh, 5rem);
+}
+
+.about-works-mosaic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.about-work-item {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.about-work-item:hover .about-img {
+  transform: scale(1.04);
+}
+
+.about-work-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b69b7e;
+}
+
+.about-work-category {
+  opacity: 0.75;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.about-work-item:hover .about-work-category {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+@media (min-width: 48rem) {
+  .about-works-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .about-works-mosaic {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+
+  .about-work-item--work-01 {
+    grid-column: 1 / span 5;
+  }
+
+  .about-work-item--work-02 {
+    grid-column: 6 / span 4;
+    margin-top: 3.5rem;
+  }
+
+  .about-work-item--work-03 {
+    grid-column: 10 / span 3;
+    margin-top: 1rem;
+  }
+
+  .about-work-item--work-04 {
+    grid-column: 2 / span 4;
+    margin-top: -1rem;
+  }
+
+  .about-work-item--work-05 {
+    grid-column: 7 / span 5;
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-img,
+  .about-text-link,
+  .about-link-arrow,
+  .about-work-category {
+    transition: none;
+  }
+}

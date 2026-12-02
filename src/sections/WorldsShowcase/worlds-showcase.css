@@ -1,0 +1,269 @@
+/* WorldsShowcase Section — Lil Moments & Artsy Studio Split Editorial Bands
+ * Tall warm champagne-ivory editorial showcase directly following THE EYE,
+ * scoped strictly under .worlds-showcase.
+ */
+
+.worlds-showcase {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #efe4d6 0%, #f5ece1 52%, #ebdece 100%);
+  color: #241b14;
+  overflow: hidden;
+}
+
+/* Continuous sweeping orbital curve spanning across both editorial bands */
+.worlds-showcase-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.worlds-showcase-orbit-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Individual Split Editorial Band (Increased Height & Typography Scale)
+   ========================================================================== */
+
+.showcase-band {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.showcase-band + .showcase-band {
+  border-top: 1px solid rgba(48, 39, 31, 0.1);
+}
+
+.showcase-band--lil-moments {
+  background: linear-gradient(90deg, #e5d5c3 0%, #f1e6d8 52%, #f6ede2 100%);
+}
+
+.showcase-band--artsy-studio {
+  background: linear-gradient(90deg, #f4ebdf 0%, #eee1d1 55%, #e2d1be 100%);
+}
+
+/* Photograph half */
+.showcase-band-media {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.showcase-band-img-wrap {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.showcase-band-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.showcase-band:hover .showcase-band-img {
+  transform: scale(1.035);
+}
+
+.showcase-band-matte {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 45% 42%,
+    #eadcc9 0%,
+    #d6c2ab 58%,
+    #c3ad94 100%
+  );
+}
+
+/* Soft horizontal/vertical champagne fade integrating photograph into background */
+.showcase-band-blend {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.showcase-band--lil-moments .showcase-band-blend {
+  background: linear-gradient(
+    to top,
+    #f1e6d8 0%,
+    rgba(241, 230, 216, 0.55) 18%,
+    transparent 45%
+  );
+}
+
+.showcase-band--artsy-studio .showcase-band-blend {
+  background: linear-gradient(
+    to top,
+    #f4ebdf 0%,
+    rgba(244, 235, 223, 0.55) 18%,
+    transparent 45%
+  );
+}
+
+/* Typography half */
+.showcase-band-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(2.5rem, 6vh, 4rem) var(--space-gutter) clamp(3.25rem, 8vh, 4.5rem);
+  will-change: transform;
+}
+
+.showcase-band-eyebrow {
+  margin-bottom: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(48, 39, 31, 0.65);
+}
+
+.showcase-band-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 9.5vw, 3.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #241b14;
+}
+
+.showcase-band-title-line {
+  display: block;
+}
+
+.showcase-band-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.showcase-band-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #241b14;
+  transition: opacity 0.3s ease;
+}
+
+.showcase-band-cta:hover {
+  opacity: 0.72;
+}
+
+.showcase-band-arrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-band-cta:hover .showcase-band-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Tablet & Desktop Tall Split Composition
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .showcase-band {
+    min-height: clamp(440px, 52vh, 580px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .showcase-band-media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: 56%;
+  }
+
+  .showcase-band--lil-moments .showcase-band-media {
+    left: 0;
+  }
+
+  .showcase-band--lil-moments .showcase-band-blend {
+    background: linear-gradient(
+      90deg,
+      transparent 48%,
+      rgba(241, 230, 216, 0.72) 78%,
+      #f2e7da 100%
+    );
+  }
+
+  .showcase-band--lil-moments .showcase-band-content {
+    grid-column: 2;
+    padding: clamp(3.5rem, 7vh, 5.5rem) var(--space-gutter) clamp(3.5rem, 7vh, 5.5rem)
+      clamp(2rem, 4.5vw, 5.5rem);
+  }
+
+  .showcase-band--artsy-studio .showcase-band-media {
+    right: 0;
+  }
+
+  .showcase-band--artsy-studio .showcase-band-blend {
+    background: linear-gradient(
+      270deg,
+      transparent 48%,
+      rgba(240, 229, 216, 0.72) 78%,
+      #f1e6d9 100%
+    );
+  }
+
+  .showcase-band--artsy-studio .showcase-band-content {
+    grid-column: 1;
+    padding: clamp(3.5rem, 7vh, 5.5rem) clamp(2rem, 4.5vw, 5.5rem) clamp(3.5rem, 7vh, 5.5rem)
+      clamp(2rem, 6vw, 6.5rem);
+  }
+
+  .showcase-band-eyebrow {
+    font-size: 0.75rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .showcase-band-title {
+    font-size: clamp(2.85rem, 4.8vw, 4.85rem);
+  }
+
+  .showcase-band-cta {
+    font-size: 0.75rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-band-img,
+  .showcase-band-cta,
+  .showcase-band-arrow {
+    transition: none;
+  }
+}

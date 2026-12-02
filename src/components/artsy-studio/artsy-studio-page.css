@@ -1,0 +1,1445 @@
+/* Artsy Studio Hyderabad (/artsy-studio) — Scoped Fashion Editorial Styles
+ * Palette:
+ *   Studio white: #F5F4F0
+ *   Warm ivory:   #EBE7DF
+ *   Stone grey:   #BDBAB2
+ *   Charcoal:     #272727
+ *   Deep black:   #151515
+ *   Muted silver: #D5D3CD
+ */
+
+.artsy-page {
+  width: 100%;
+  background-color: #f5f4f0;
+  color: #151515;
+  overflow-x: clip;
+}
+
+.artsy-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.artsy-eyebrow {
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6b6861;
+}
+
+.artsy-eyebrow--silver {
+  color: #bdbab2;
+}
+
+.artsy-section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 6.6vw, 4.35rem);
+  line-height: 0.96;
+  letter-spacing: -0.022em;
+  color: #151515;
+}
+
+.artsy-section-heading--light {
+  color: #f5f4f0;
+}
+
+.artsy-section-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.artsy-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.artsy-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.artsy-img-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.artsy-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Aspect-locked replaceable placeholders for Artsy Studio photography */
+.artsy-page .about-img-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.35rem;
+  text-align: center;
+}
+
+.artsy-page .about-img-placeholder--light {
+  background: linear-gradient(155deg, #f5f4f0 0%, #ebe7df 52%, #dcd8cf 100%);
+  border: 1px dashed rgba(39, 39, 39, 0.28);
+  color: rgba(21, 21, 21, 0.62);
+}
+
+.artsy-page .about-img-placeholder--dark {
+  background: linear-gradient(155deg, #272727 0%, #1c1c1c 58%, #151515 100%);
+  border: 1px dashed rgba(189, 186, 178, 0.3);
+  color: rgba(245, 244, 240, 0.58);
+}
+
+.artsy-page .about-img-placeholder-path {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+  opacity: 0.85;
+}
+
+/* Buttons & text links */
+.artsy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.92rem 1.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.artsy-btn--dark {
+  background-color: #151515;
+  color: #f5f4f0;
+  border: 1px solid #151515;
+}
+
+.artsy-btn--dark:hover {
+  background-color: #272727;
+  border-color: #272727;
+  transform: translateY(-1px);
+}
+
+.artsy-btn--outline-dark {
+  background-color: transparent;
+  color: #151515;
+  border: 1px solid rgba(21, 21, 21, 0.42);
+}
+
+.artsy-btn--outline-dark:hover {
+  background-color: #151515;
+  color: #f5f4f0;
+  border-color: #151515;
+  transform: translateY(-1px);
+}
+
+.artsy-btn--light {
+  background-color: #f5f4f0;
+  color: #151515;
+  border: 1px solid #f5f4f0;
+}
+
+.artsy-btn--light:hover {
+  background-color: #ebe7df;
+  border-color: #ebe7df;
+  transform: translateY(-1px);
+}
+
+.artsy-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(21, 21, 21, 0.34);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #151515;
+  text-decoration: none;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.artsy-text-link:hover {
+  border-color: #151515;
+  opacity: 0.72;
+}
+
+.artsy-arrow {
+  display: inline-block;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.artsy-btn:hover .artsy-arrow,
+.artsy-text-link:hover .artsy-arrow,
+.artsy-offering-trigger:hover .artsy-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.artsy-edge-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b6861;
+}
+
+/* ==========================================================================
+   01. ARTSY STUDIO HERO
+   ========================================================================== */
+
+.artsy-hero {
+  position: relative;
+  min-height: 100svh;
+  background: linear-gradient(180deg, #f5f4f0 0%, #ebe7df 100%);
+  padding-top: clamp(6.25rem, 11vw, 8.25rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.artsy-hero-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.artsy-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(21, 21, 21, 0.14);
+}
+
+.artsy-hero-top .artsy-eyebrow {
+  margin-bottom: 0;
+}
+
+.artsy-hero-issue {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: #6b6861;
+  display: none;
+}
+
+.artsy-hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.artsy-hero-headline-block {
+  position: relative;
+  z-index: 3;
+}
+
+.artsy-hero-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 8.8vw, 6.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  color: #151515;
+}
+
+.artsy-hero-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: #272727;
+}
+
+.artsy-hero-media-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.artsy-hero-dominant {
+  width: 100%;
+  box-shadow: 0 28px 60px -28px rgba(21, 21, 21, 0.26);
+}
+
+.artsy-hero-overlap {
+  width: 68%;
+  max-width: 15.5rem;
+  justify-self: end;
+  margin-top: -3.5rem;
+  padding: 0.45rem;
+  background-color: #f5f4f0;
+  box-shadow: 0 24px 52px -20px rgba(21, 21, 21, 0.3);
+  z-index: 2;
+}
+
+.artsy-hero-footer-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(21, 21, 21, 0.12);
+}
+
+.artsy-hero-supporting {
+  max-width: 31rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.62;
+  color: rgba(21, 21, 21, 0.78);
+}
+
+.artsy-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.artsy-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(21, 21, 21, 0.16);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b6861;
+}
+
+/* ==========================================================================
+   02. STUDIO INTRODUCTION
+   ========================================================================== */
+
+.artsy-intro {
+  padding-block: clamp(5rem, 10vw, 8.75rem);
+  background-color: #f5f4f0;
+  border-top: 1px solid rgba(21, 21, 21, 0.1);
+}
+
+.artsy-intro-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.artsy-intro-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5.6vw, 4.05rem);
+  line-height: 0.99;
+  letter-spacing: -0.022em;
+  color: #151515;
+}
+
+.artsy-intro-heading-break {
+  display: block;
+}
+
+.artsy-intro-heading em {
+  font-style: italic;
+}
+
+.artsy-intro-side-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+}
+
+.artsy-intro-desc {
+  max-width: 34rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.72;
+  color: rgba(21, 21, 21, 0.8);
+}
+
+.artsy-intro-capabilities {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(21, 21, 21, 0.14);
+}
+
+.artsy-intro-cap-note {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c7870;
+}
+
+.artsy-cap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.artsy-cap-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #272727;
+}
+
+.artsy-cap-num {
+  font-family: var(--font-mono);
+  color: #7c7870;
+}
+
+.artsy-intro-collage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.artsy-intro-frame {
+  margin: 0;
+}
+
+.artsy-frame-caption {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b6861;
+}
+
+/* ==========================================================================
+   03. WHAT WE CREATE (DARK CONTRAST EDITORIAL BAND)
+   ========================================================================== */
+
+.artsy-offerings {
+  padding-block: clamp(5.5rem, 11vw, 9.5rem);
+  background-color: #151515;
+  color: #f5f4f0;
+}
+
+.artsy-offerings-header {
+  max-width: 38rem;
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.artsy-offerings-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.artsy-offering-trigger {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+}
+
+.artsy-offering-media {
+  overflow: hidden;
+}
+
+.artsy-offering-trigger:hover .artsy-img {
+  transform: scale(1.03);
+}
+
+.artsy-offering-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.artsy-offering-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #bdbab2;
+}
+
+.artsy-offering-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: #f5f4f0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.artsy-offering-trigger:hover .artsy-offering-title {
+  transform: translateX(6px);
+}
+
+.artsy-offering.is-selected .artsy-offering-title {
+  font-style: italic;
+}
+
+.artsy-offering-desc {
+  max-width: 27rem;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: #d5d3cd;
+}
+
+.artsy-offering-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(245, 244, 240, 0.38);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f5f4f0;
+}
+
+/* Variant 01: Editorial vertical + text beside */
+.artsy-offering-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+/* Variant 02: Campaign horizontal plate + overlay title */
+.artsy-offering-campaign-wrap {
+  position: relative;
+}
+
+.artsy-offering-media--wide {
+  position: relative;
+}
+
+.artsy-offering-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 21, 21, 0.08) 15%,
+    rgba(21, 21, 21, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.artsy-offering-copy--overlay {
+  padding-top: 1.5rem;
+}
+
+/* Variant 03: Lookbook dual plates + copy below */
+.artsy-offering-lookbook-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.artsy-offering-lookbook-plates {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.artsy-offering-copy--below {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(213, 211, 205, 0.2);
+}
+
+/* ==========================================================================
+   04. SELECTED CREATIVE WORK (EXHIBITION GALLERY + LIGHTBOX)
+   ========================================================================== */
+
+.artsy-gallery {
+  padding-block: clamp(5.5rem, 11vw, 9.25rem);
+  background-color: #f5f4f0;
+}
+
+.artsy-gallery-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.artsy-gallery-supporting {
+  max-width: 30rem;
+  margin-top: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(21, 21, 21, 0.78);
+}
+
+.artsy-gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.artsy-filter-btn {
+  padding: 0.65rem 1.3rem;
+  border: 1px solid rgba(21, 21, 21, 0.24);
+  background-color: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #272727;
+  cursor: pointer;
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.artsy-filter-btn:hover {
+  border-color: #151515;
+}
+
+.artsy-filter-btn.is-active {
+  background-color: #151515;
+  border-color: #151515;
+  color: #f5f4f0;
+}
+
+.artsy-gallery-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.artsy-gal-trigger {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.artsy-gal-media {
+  width: 100%;
+  box-shadow: 0 24px 54px -26px rgba(21, 21, 21, 0.22);
+}
+
+.artsy-gal-trigger:hover .artsy-img {
+  transform: scale(1.03);
+}
+
+.artsy-gal-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.artsy-gal-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: #6b6861;
+}
+
+.artsy-gal-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #151515;
+}
+
+.artsy-gallery-footer {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(21, 21, 21, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.artsy-gallery-archive-note p {
+  max-width: 30rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(21, 21, 21, 0.74);
+}
+
+.artsy-gallery-footer .artsy-text-link {
+  margin-top: 0;
+}
+
+/* Lightbox modal */
+.artsy-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background-color: rgba(21, 21, 21, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.artsy-lightbox-dialog {
+  width: 100%;
+  max-width: 66rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  color: #f5f4f0;
+}
+
+.artsy-lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: #bdbab2;
+}
+
+.artsy-lightbox-close {
+  border: 1px solid rgba(213, 211, 205, 0.35);
+  background: transparent;
+  color: #f5f4f0;
+  padding: 0.45rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+}
+
+.artsy-lightbox-close:hover {
+  background-color: rgba(245, 244, 240, 0.12);
+}
+
+.artsy-lightbox-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.artsy-lightbox-nav {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(213, 211, 205, 0.4);
+  background-color: rgba(245, 244, 240, 0.06);
+  color: #f5f4f0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artsy-lightbox-nav:hover {
+  background-color: rgba(245, 244, 240, 0.18);
+}
+
+.artsy-lightbox-media {
+  max-height: 70vh;
+  max-width: 46rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.artsy-lightbox-img-shell {
+  width: 100%;
+  max-height: 70vh;
+  overflow: hidden;
+}
+
+.artsy-lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.artsy-lightbox-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(213, 211, 205, 0.22);
+}
+
+.artsy-lightbox-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.55rem;
+  color: #f5f4f0;
+}
+
+.artsy-lightbox-cat {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: #bdbab2;
+}
+
+/* ==========================================================================
+   05. THE CREATIVE PROCESS (WARM IVORY TIMELINE SEQUENCE)
+   ========================================================================== */
+
+.artsy-process {
+  padding-block: clamp(5.25rem, 10vw, 8.75rem);
+  background-color: #ebe7df;
+  border-top: 1px solid rgba(21, 21, 21, 0.1);
+}
+
+.artsy-process-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.artsy-process-supporting {
+  max-width: 32rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(21, 21, 21, 0.8);
+}
+
+.artsy-process-rail-wrap {
+  position: relative;
+  height: 1px;
+  margin-bottom: 2.25rem;
+  display: none;
+}
+
+.artsy-process-rail-track {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(21, 21, 21, 0.16);
+}
+
+.artsy-process-rail-fill {
+  position: absolute;
+  inset: 0;
+  background-color: #151515;
+  transform-origin: left center;
+}
+
+.artsy-process-timeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4vw, 3rem);
+  border-left: 1px solid rgba(21, 21, 21, 0.18);
+  padding-left: 1.25rem;
+}
+
+.artsy-process-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.artsy-process-step-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.artsy-process-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #151515;
+  flex-shrink: 0;
+}
+
+.artsy-process-step-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: #272727;
+}
+
+.artsy-process-media {
+  box-shadow: 0 20px 44px -22px rgba(21, 21, 21, 0.22);
+}
+
+.artsy-process-desc {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(21, 21, 21, 0.82);
+}
+
+/* ==========================================================================
+   06. INSIDE THE STUDIO (CHARCOAL / DEEP BLACK COLLAGE)
+   ========================================================================== */
+
+.artsy-bts {
+  padding-block: clamp(5.5rem, 11vw, 9.25rem);
+  background: linear-gradient(180deg, #272727 0%, #151515 100%);
+  color: #f5f4f0;
+}
+
+.artsy-bts-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.artsy-bts-supporting {
+  max-width: 31rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.65;
+  color: #d5d3cd;
+}
+
+.artsy-bts-collage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.artsy-bts-item {
+  margin: 0;
+}
+
+.artsy-bts-media {
+  box-shadow: 0 26px 56px -26px rgba(0, 0, 0, 0.65);
+}
+
+.artsy-bts-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+}
+
+.artsy-bts-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: #bdbab2;
+}
+
+.artsy-bts-sub {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #f5f4f0;
+}
+
+/* ==========================================================================
+   07. WHO WE CREATE FOR (TYPOGRAPHIC DIRECTORY + HOVER PREVIEW)
+   ========================================================================== */
+
+.artsy-audience {
+  padding-block: clamp(5.5rem, 11vw, 9.25rem);
+  background-color: #f5f4f0;
+}
+
+.artsy-audience-header {
+  max-width: 44rem;
+  margin-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
+}
+
+.artsy-audience-supporting {
+  max-width: 34rem;
+  margin-top: 1.35rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.66;
+  color: rgba(21, 21, 21, 0.78);
+}
+
+.artsy-audience-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.artsy-audience-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(21, 21, 21, 0.16);
+}
+
+.artsy-audience-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(21, 21, 21, 0.16);
+  background: transparent;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem) 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #151515;
+  transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.artsy-audience-row-main {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.artsy-audience-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #7c7870;
+}
+
+.artsy-audience-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 4vw, 3.1rem);
+  line-height: 1.02;
+  color: #151515;
+  transition: font-style 0.25s ease;
+}
+
+.artsy-audience-row.is-active .artsy-audience-name {
+  font-style: italic;
+}
+
+.artsy-audience-desc {
+  padding-left: 2.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #6b6861;
+}
+
+.artsy-audience-preview {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.artsy-audience-preview-frame {
+  box-shadow: 0 26px 54px -26px rgba(21, 21, 21, 0.24);
+}
+
+.artsy-audience-preview-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: #6b6861;
+}
+
+.artsy-audience-preview-meta strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  color: #151515;
+}
+
+/* ==========================================================================
+   08. MANISH LINGA CONNECTION
+   ========================================================================== */
+
+.artsy-manish {
+  padding-block: clamp(5.25rem, 10vw, 8.75rem);
+  background-color: #ebe7df;
+  border-top: 1px solid rgba(21, 21, 21, 0.1);
+}
+
+.artsy-manish-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5.5vw, 5rem);
+  align-items: center;
+}
+
+.artsy-manish-media {
+  width: 100%;
+  max-width: 28rem;
+  box-shadow: 0 26px 56px -26px rgba(21, 21, 21, 0.24);
+}
+
+.artsy-manish-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5.2vw, 3.7rem);
+  line-height: 1.01;
+  letter-spacing: -0.02em;
+  color: #151515;
+}
+
+.artsy-manish-heading em {
+  font-style: italic;
+}
+
+.artsy-manish-supporting {
+  max-width: 33rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: rgba(21, 21, 21, 0.82);
+}
+
+/* ==========================================================================
+   09. PROJECT ENQUIRY CTA (DEEP BLACK CONTRAST)
+   ========================================================================== */
+
+.artsy-cta {
+  padding-block: clamp(5.5rem, 10vw, 8.75rem);
+  background-color: #151515;
+  color: #f5f4f0;
+  border-top: 1px solid rgba(213, 211, 205, 0.14);
+}
+
+.artsy-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.artsy-cta-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: #f5f4f0;
+  max-width: 35rem;
+}
+
+.artsy-cta-heading em {
+  font-style: italic;
+}
+
+.artsy-cta-supporting {
+  max-width: 31rem;
+  margin-top: 1.4rem;
+  margin-bottom: 2.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.66;
+  color: #d5d3cd;
+}
+
+.artsy-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.artsy-cta-meta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bdbab2;
+}
+
+.artsy-cta-media {
+  width: 100%;
+  max-width: 30rem;
+  justify-self: end;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Desktop Editorial Compositions)
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .artsy-hero-issue {
+    display: inline-block;
+  }
+
+  .artsy-hero-stage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-items: end;
+    gap: 1.75rem;
+  }
+
+  .artsy-hero-headline-block {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .artsy-hero-media-field {
+    grid-column: 5 / span 8;
+    grid-row: 1 / span 2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artsy-hero-overlap {
+    position: absolute;
+    left: -7.5rem;
+    bottom: -1.75rem;
+    width: 14.5rem;
+    margin-top: 0;
+  }
+
+  .artsy-hero-footer-copy {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .artsy-intro-top {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .artsy-intro-collage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .artsy-intro-frame--wide {
+    grid-column: 1 / span 7;
+  }
+
+  .artsy-intro-frame--detail {
+    grid-column: 8 / span 5;
+    margin-top: 3rem;
+  }
+
+  .artsy-intro-frame--bts {
+    grid-column: 4 / span 4;
+    margin-top: -3rem;
+  }
+
+  .artsy-offering-editorial-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .artsy-offering-copy--overlay {
+    position: absolute;
+    left: clamp(2rem, 4.5vw, 4rem);
+    bottom: clamp(2rem, 4.5vw, 4rem);
+    z-index: 2;
+    padding-top: 0;
+  }
+
+  .artsy-offering-lookbook-plates {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+
+  .artsy-offering-copy--below {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .artsy-gallery-editorial {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3.2vw, 3rem);
+    align-items: start;
+  }
+
+  .artsy-gal-item--pos-1 {
+    grid-column: 1 / span 5;
+  }
+
+  .artsy-gal-item--pos-2 {
+    grid-column: 6 / span 7;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .artsy-gal-item--pos-3 {
+    grid-column: 2 / span 5;
+  }
+
+  .artsy-gal-item--pos-4 {
+    grid-column: 8 / span 4;
+    margin-top: 3.5rem;
+  }
+
+  .artsy-gal-item--pos-5 {
+    grid-column: 1 / span 6;
+  }
+
+  .artsy-gal-item--pos-6 {
+    grid-column: 7 / span 5;
+    margin-top: -2rem;
+  }
+
+  .artsy-gallery-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .artsy-process-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+
+  .artsy-process-rail-wrap {
+    display: block;
+  }
+
+  .artsy-process-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .artsy-bts-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+
+  .artsy-bts-collage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .artsy-bts-item--environment {
+    grid-column: 1 / span 7;
+  }
+
+  .artsy-bts-item--lighting {
+    grid-column: 8 / span 5;
+    margin-top: 3rem;
+  }
+
+  .artsy-bts-item--camera {
+    grid-column: 2 / span 3;
+    margin-top: -2rem;
+  }
+
+  .artsy-bts-item--set {
+    grid-column: 6 / span 4;
+  }
+
+  .artsy-bts-item--bts {
+    grid-column: 10 / span 3;
+    margin-top: 4rem;
+  }
+
+  .artsy-audience-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  .artsy-audience-preview {
+    position: sticky;
+    top: 7.5rem;
+  }
+
+  .artsy-manish-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .artsy-cta-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .artsy-process-timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+
+  .artsy-process-stage--2,
+  .artsy-process-stage--4 {
+    margin-top: 2.25rem;
+  }
+}
+
+@media (hover: hover) {
+  .artsy-audience-row:hover {
+    padding-left: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artsy-img,
+  .artsy-offering-title,
+  .artsy-audience-row,
+  .artsy-btn,
+  .artsy-arrow {
+    transition: none;
+  }
+
+  .artsy-offering-trigger:hover .artsy-img,
+  .artsy-offering-trigger:hover .artsy-offering-title,
+  .artsy-gal-trigger:hover .artsy-img {
+    transform: none;
+  }
+}

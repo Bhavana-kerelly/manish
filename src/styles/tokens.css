@@ -1,0 +1,72 @@
+/* Design Tokens — Manish Linga
+ * Centralized variables for colors, typography, spacing, layers, and motion.
+ * Typography families can be swapped here without touching section styles.
+ */
+
+:root {
+  /* Backgrounds & Surfaces */
+  --bg-primary: #080808;
+  --bg-secondary: #0e0e0e;
+  --bg-elevated: #141414;
+  --bg-overlay: rgba(8, 8, 8, 0.88);
+
+  /* Foreground / Text */
+  --text-primary: #f2efe9;
+  --text-secondary: #8c8881;
+  --text-muted: #5c5954;
+
+  /* Hairlines & Borders */
+  --border-subtle: rgba(242, 239, 233, 0.1);
+  --border-strong: rgba(242, 239, 233, 0.22);
+
+  /* Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Foundational Type Scale (to be refined per-section during design phase) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-display-sm: clamp(2rem, 4vw, 3.25rem);
+  --text-display-md: clamp(2.75rem, 6vw, 5rem);
+  --text-display-lg: clamp(3.5rem, 9vw, 8.5rem);
+
+  --leading-tight: 0.96;
+  --leading-snug: 1.15;
+  --leading-normal: 1.5;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-editorial: 0.18em;
+
+  /* Spacing & Layout */
+  --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --space-section-sm: clamp(4rem, 8vw, 7rem);
+  --space-section-md: clamp(6rem, 12vw, 11rem);
+  --space-section-lg: clamp(8rem, 16vw, 15rem);
+  --container-max: 90rem;
+
+  /* Z-Index Scale */
+  --z-negative: -1;
+  --z-base: 0;
+  --z-content: 10;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-nav-overlay: 50;
+  --z-modal: 60;
+  --z-cursor: 70;
+  --z-preloader: 80;
+
+  /* Motion & Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-editorial: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 800ms;
+  --duration-cinematic: 1200ms;
+}

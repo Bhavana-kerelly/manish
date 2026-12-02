@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Tailwind v4 theme configuration:
+ * Exposes custom breakpoints (mobile, tablet, desktop, large desktop),
+ * editorial color tokens, and font families as utility classes.
+ */
+@theme {
+  /* Responsive breakpoints for distinct device compositions */
+  --breakpoint-mobile: 23.4375rem; /* 375px */
+  --breakpoint-tablet: 48rem; /* 768px */
+  --breakpoint-desktop: 80rem; /* 1280px */
+  --breakpoint-large: 96rem; /* 1536px */
+
+  /* Color tokens */
+  --color-canvas: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-hairline: var(--border-subtle);
+
+  /* Font families */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Z-index utilities */
+  --z-content: var(--z-content);
+  --z-sticky: var(--z-sticky);
+  --z-header: var(--z-header);
+  --z-nav-overlay: var(--z-nav-overlay);
+  --z-modal: var(--z-modal);
+  --z-cursor: var(--z-cursor);
+  --z-preloader: var(--z-preloader);
+
+  /* Transition timing functions */
+  --ease-editorial: var(--ease-editorial);
+  --ease-out-expo: var(--ease-out-expo);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: var(--leading-normal);
+    /* clip preserves position: sticky and GSAP ScrollTrigger pinning unlike hidden */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis smooth scroll base configuration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer utilities {
+  .type-display {
+    font-family: var(--font-display);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .type-meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-editorial);
+    text-transform: uppercase;
+  }
+
+  .editorial-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
